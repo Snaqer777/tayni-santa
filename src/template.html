@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b18">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Один секретный подарок. Только для тебя.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23080b18'/%3E%3Cpath d='M6 12h20v5H6zm3 5v9h14v-9m-7-5v14m0-14h-4a3 3 0 1 1 3-3l1 3zm0 0h4a3 3 0 1 0-3-3l-1 3z' fill='none' stroke='%2370f5ff' stroke-width='1.7' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <title>Тайный Санта — подарок для тебя</title>
+  <style>
+    :root{color-scheme:dark;--ink:#f5f7ff;--muted:#a8adc5;--cyan:#70f5ff;--violet:#a779ff;--bg:#080b18;--line:rgba(182,194,255,.17)}
+    *{box-sizing:border-box} [hidden]{display:none!important} html{min-height:100%;background:var(--bg)} body{margin:0;min-height:100vh;min-height:100svh;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--bg);overflow-x:hidden} button,input{font:inherit} button,a{-webkit-tap-highlight-color:transparent} button{cursor:pointer} a{color:inherit} button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-offset:5px} ::selection{background:var(--cyan);color:#08101e}
+    .scene{min-height:100vh;min-height:100svh;position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column}
+    .scene::before{content:"";position:absolute;inset:0;z-index:-3;background-image:linear-gradient(90deg,#080b18 0%,rgba(8,11,24,.96) 25%,rgba(8,11,24,.67) 52%,rgba(8,11,24,.19) 100%),linear-gradient(0deg,#080b18 0%,rgba(8,11,24,.08) 51%,rgba(8,11,24,.4) 100%),url('__HERO__');background-repeat:no-repeat;background-position:center,center,77% 30%;background-size:cover,cover,cover;opacity:.88}
+    .scene::after{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(ellipse at 83% 30%,rgba(79,83,255,.13),transparent 47%),linear-gradient(rgba(131,151,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(131,151,255,.045) 1px,transparent 1px);background-size:auto,64px 64px,64px 64px;mask-image:linear-gradient(90deg,transparent 0%,#000 48%,#000 100%)}
+    .wrap{width:min(1160px,calc(100% - 88px));margin-inline:auto}
+    .header{height:105px;display:flex;align-items:center;justify-content:space-between;gap:20px;position:relative;z-index:2}
+    .brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-size:12px;font-weight:800;line-height:1.13;letter-spacing:.11em}.brand-mark{width:39px;height:39px;display:grid;place-items:center;border:1px solid rgba(112,245,255,.45);border-radius:10px;color:var(--cyan);background:rgba(14,29,43,.65);box-shadow:0 0 22px rgba(83,236,255,.12)}.brand-mark svg{width:22px;height:22px}.brand span span{display:block;color:var(--cyan)}
+    .header-status{display:flex;gap:9px;align-items:center;color:#c0c6df;font:10px ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.13em;text-transform:uppercase}.status-dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+    .main{flex:1;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:56px;min-height:620px;padding-block:42px 72px;position:relative;z-index:1}
+    .copy{max-width:560px;padding-bottom:13px}.eyebrow{display:inline-flex;gap:9px;align-items:center;color:var(--cyan);font:700 11px ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;margin:0 0 24px}.eyebrow::before{content:"";width:20px;height:1px;background:var(--cyan)}
+    h1{margin:0;font-size:clamp(48px,6.25vw,82px);line-height:.98;letter-spacing:-.065em;font-weight:900} h1 span{color:var(--cyan);display:inline-block;text-shadow:0 0 38px rgba(70,229,255,.16)} .description{max-width:395px;margin:26px 0 34px;color:#c0c5d9;font-size:17px;line-height:1.65}
+    .primary{border:0;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:56px;padding:0 21px;color:#07121b;background:var(--cyan);border-radius:10px;font-weight:800;font-size:15px;box-shadow:0 7px 29px rgba(72,242,255,.25);transition:transform .2s,box-shadow .2s,background .2s;text-decoration:none}.primary:hover{transform:translateY(-2px);background:#a1faff;box-shadow:0 10px 36px rgba(72,242,255,.38)}.primary:active{transform:translateY(1px)}.primary:disabled{cursor:wait;opacity:.75;transform:none}.primary svg{width:19px;height:19px;flex:none}.primary .arrow{margin-left:9px;width:17px;height:17px}
+    .hint{display:flex;gap:7px;align-items:center;color:#919ab6;font-size:12px;margin-top:14px}.hint svg{width:14px;height:14px;color:#a8b3d3;flex:none}
+    .card-area{position:relative;display:flex;justify-content:center;align-items:center;min-width:0;perspective:1100px}.card-area::before{content:"";position:absolute;width:82%;height:71%;border-radius:50%;background:radial-gradient(ellipse,rgba(112,84,255,.28),transparent 68%);filter:blur(25px);pointer-events:none}
+    .gift-card{width:min(100%,430px);min-height:464px;position:relative;isolation:isolate;border-radius:22px;padding:23px 25px 24px;background:linear-gradient(155deg,rgba(30,28,64,.88),rgba(12,20,40,.92) 52%,rgba(16,33,54,.94));border:1px solid rgba(157,174,255,.32);box-shadow:0 26px 80px rgba(0,0,0,.48),0 0 54px rgba(108,84,255,.13);backdrop-filter:blur(13px);display:flex;flex-direction:column;overflow:hidden;transition:transform .3s,border-color .3s}.gift-card::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 34%,rgba(118,86,255,.25),transparent 56%),linear-gradient(rgba(120,145,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(120,145,255,.045) 1px,transparent 1px);background-size:auto,35px 35px,35px 35px;mask-image:linear-gradient(#000,transparent 90%);pointer-events:none}.gift-card::after{content:"";position:absolute;inset:0;border-radius:22px;pointer-events:none;border-top:1px solid rgba(140,247,255,.3)}
+    .card-top{display:flex;justify-content:space-between;gap:12px;color:#a5afd0;font:10px ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;z-index:1}.card-top span:first-child{display:flex;gap:7px;align-items:center}.card-top svg{width:13px;height:13px;color:var(--cyan)}.card-top span:last-child{color:#e2e7ff}#sealed{flex:1;display:flex;flex-direction:column}#revealed{flex:1}
+    .gift-art{width:226px;height:219px;max-width:100%;margin:38px auto 8px;display:block;overflow:visible;filter:drop-shadow(0 17px 22px rgba(65,85,255,.33));animation:float 4.5s ease-in-out infinite}.gift-art .spark{animation:spark 2.8s ease-in-out infinite}.gift-art .spark:nth-of-type(2){animation-delay:1s}
+    .card-caption{text-align:center;margin-top:auto}.card-caption h2{font-size:18px;letter-spacing:.025em;margin:13px 0 8px}.card-caption p{margin:0;color:#a8b2d0;font-size:13px}.card-bottom{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);display:flex;justify-content:center;gap:12px;color:#a8b2d0;font:10px ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase}.card-bottom b{color:var(--cyan);font-weight:500}.card-bottom i{color:#5b678e;font-style:normal}
+    .revealed-art{width:100%;height:auto;aspect-ratio:460/215;object-fit:cover;border-radius:11px;display:block;margin-top:21px;border:1px solid rgba(163,177,255,.2)}.revealed-caption{margin-top:19px;text-align:left}.revealed-caption h2{margin:0 0 7px;font-size:29px;letter-spacing:-.035em;font-weight:900}.revealed-caption p{margin:0;color:#a8b2d0;font-size:13px}.revealed-caption p span{color:var(--cyan)}
+    .key-box{margin-top:19px;padding:12px 13px;background:rgba(6,11,25,.62);border:1px solid rgba(112,245,255,.28);border-radius:9px}.key-label{display:block;color:#91a1c4;font:9px ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.1em;margin-bottom:7px;text-transform:uppercase}.key-value{display:block;color:var(--cyan);font:700 14px ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere;letter-spacing:.06em;user-select:all}.key-note{margin:0;color:#a8b2d0;font-size:12px;line-height:1.5}.key-copy{border:0;background:none;color:var(--cyan);font-size:12px;font-weight:700;padding:0;margin-top:9px;text-align:left}.key-copy:hover{text-decoration:underline}.steam-link{display:inline-flex;gap:6px;align-items:center;color:#e5eaff;text-decoration:none;font-size:12px;margin-top:12px}.steam-link:hover{color:var(--cyan)}.steam-link svg{width:13px;height:13px}.replay{border:0;background:none;padding:0;color:#a8b2d0;font-size:11px;text-decoration:underline;text-underline-offset:3px;margin-top:12px}.replay:hover{color:var(--cyan)}
+    .footer{display:flex;justify-content:space-between;align-items:center;gap:15px;padding-block:0 25px;color:#8490b2;font-size:11px;position:relative;z-index:2}.footer span{display:flex;gap:7px;align-items:center}.footer svg{width:13px;height:13px;color:var(--cyan)}.footer button{background:none;border:0;padding:0;color:#a8b2d0;font-size:11px;text-decoration:underline;text-underline-offset:3px}.footer button:hover{color:var(--cyan)}
+    #steam-revealed{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:center;padding-top:18px}.steam-emblem{width:108px;height:108px;display:grid;place-items:center;border-radius:50%;margin:14px 0 18px;color:var(--cyan);background:radial-gradient(circle at 35% 28%,rgba(112,245,255,.2),rgba(100,97,255,.1) 58%,rgba(10,19,38,.7));border:1px solid rgba(112,245,255,.5);box-shadow:0 0 35px rgba(104,115,255,.23)}.steam-emblem svg{width:58px;height:58px}.steam-caption{margin:0 0 9px;font-size:25px;letter-spacing:-.035em}.steam-description{margin:0 0 17px;max-width:290px;color:#a8b2d0;font-size:13px;line-height:1.6}.steam-action{min-height:43px;padding-inline:15px;font-size:13px;box-shadow:0 5px 21px rgba(72,242,255,.2)}.steam-action[hidden]{display:none}.steam-note{margin:13px 0 0;color:#91a1c4;font-size:11px;line-height:1.5}.steam-replay{margin-top:15px}
+    .is-opening .gift-art{animation:unwrap .65s ease-in-out both}.is-opening .gift-card{border-color:rgba(112,245,255,.75);box-shadow:0 26px 80px rgba(0,0,0,.48),0 0 74px rgba(112,245,255,.3)}.is-revealed .gift-card{animation:card-in .5s ease-out both}.is-revealed .revealed-caption,.is-revealed .key-box{animation:fade-up .45s ease-out both}.is-revealed .key-box{animation-delay:.12s}
+    .confetti{position:fixed;inset:0;pointer-events:none;z-index:9;overflow:hidden}.confetti i{position:absolute;top:-20px;left:var(--x);width:var(--w);height:var(--h);background:var(--c);opacity:0;animation:confetti-fall var(--t) var(--d) ease-out forwards;transform:rotate(var(--r))}
+    .modal{position:fixed;inset:0;z-index:10;background:rgba(4,7,17,.75);backdrop-filter:blur(9px);display:grid;place-items:center;padding:22px;overflow:auto}.modal-panel{width:min(100%,470px);max-height:calc(100svh - 44px);overflow:auto;position:relative;background:linear-gradient(150deg,#17203a,#0b1123 75%);border:1px solid rgba(151,173,255,.3);border-radius:18px;box-shadow:0 28px 100px rgba(0,0,0,.65);padding:30px}.close{position:absolute;top:14px;right:14px;width:33px;height:33px;display:grid;place-items:center;border:1px solid rgba(151,173,255,.25);border-radius:8px;background:rgba(9,15,31,.65);color:#dce4ff;font-size:21px;line-height:1}.close:hover{color:var(--cyan);border-color:var(--cyan)}.modal h2{margin:0 0 11px;font-size:25px;letter-spacing:-.035em}.modal p{color:#a8b2d0;font-size:13px;line-height:1.6;margin:0 0 18px}.modal .eyebrow{margin:0 0 13px;font-size:9px}.field-label{display:block;color:#e1e7ff;font-size:12px;font-weight:700;margin:17px 0 7px}.field{width:100%;min-height:45px;border:1px solid rgba(151,173,255,.3);border-radius:8px;background:#080e20;color:#f1f4ff;padding:10px 12px;font-size:13px}.field::placeholder{color:#637095}.field[readonly]{color:var(--cyan);font-size:11px}.modal .primary{margin-top:13px;width:100%;min-height:46px;font-size:13px}.secondary{width:100%;border:1px solid rgba(151,173,255,.35);background:transparent;color:#e5eaff;min-height:42px;margin-top:9px;border-radius:8px;font-size:13px}.secondary:hover{border-color:var(--cyan);color:var(--cyan)}.message{color:var(--cyan);font-size:12px;margin-top:10px;min-height:15px;line-height:1.4}.message.error{color:#ff95a5}.modal .small{margin:15px 0 0;color:#8e9bbf;font-size:11px}.setup-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.setup-actions .secondary{margin-top:9px}.setup-actions .primary{margin-top:9px;min-height:42px;padding-inline:8px}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}@keyframes spark{0%,100%{opacity:.5}50%{opacity:1}}@keyframes unwrap{0%{transform:rotate(0) scale(1)}25%{transform:rotate(-9deg) scale(1.06)}55%{transform:rotate(8deg) scale(1.08)}80%{transform:rotate(-4deg) scale(.94)}100%{transform:rotate(0) scale(1)}}@keyframes card-in{from{opacity:.2;transform:translateY(15px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}@keyframes fade-up{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}@keyframes confetti-fall{0%{opacity:0;transform:translate3d(0,-15px,0) rotate(var(--r))}10%{opacity:1}100%{opacity:0;transform:translate3d(var(--dx),105vh,0) rotate(calc(var(--r) + 420deg))}}
+    @media(max-width:900px){.wrap{width:min(760px,calc(100% - 48px))}.main{gap:28px;min-height:580px}.gift-card{min-height:420px;padding:20px}.gift-art{width:190px;height:190px;margin-top:33px}.header{height:85px}h1{font-size:clamp(45px,7.5vw,68px)}.description{font-size:15px}.card-caption h2{font-size:16px}}
+    @media(max-width:680px){.wrap{width:calc(100% - 36px)}.header{height:73px}.header-status{font-size:8px;letter-spacing:.06em}.brand{font-size:10px;gap:8px}.brand-mark{width:33px;height:33px}.brand-mark svg{width:19px;height:19px}.main{grid-template-columns:1fr;gap:35px;min-height:0;padding-block:28px 42px}.copy{padding:0;text-align:center;max-width:450px;justify-self:center}.eyebrow{margin-bottom:17px;font-size:9px}h1{font-size:clamp(46px,10.5vw,67px)}.description{margin:19px auto 24px;font-size:15px;max-width:315px}.hint{justify-content:center;margin-top:12px}.card-area{width:100%}.gift-card{width:min(100%,360px);min-height:380px}.gift-art{width:170px;height:170px;margin-top:25px}.card-caption h2{font-size:16px}.card-bottom{margin-top:19px}.scene::before{background-position:center,center,68% 0%;background-size:cover,cover,auto 70%;opacity:.73}.footer{font-size:10px;padding-bottom:18px}.footer button{font-size:10px}.modal-panel{padding:25px 20px}.revealed-art{margin-top:17px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}.confetti{display:none}}
+  </style>
+</head>
+<body>
+  <svg class="sr-only" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><symbol id="gift-icon" viewBox="0 0 24 24"><path d="M3 8h18v4H3zM5 12v8h14v-8M12 8v12M12 8H8.5A2.5 2.5 0 1 1 11 5.5L12 8Zm0 0h3.5A2.5 2.5 0 1 0 13 5.5L12 8Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="arrow-icon" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="lock-icon" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol><symbol id="spark-icon" viewBox="0 0 24 24"><path d="m12 2 1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9L12 2Zm7 13 .9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
+  <div class="scene" id="scene">
+    <header class="header wrap">
+      <a class="brand" href="#" id="brand" aria-label="Тайный Санта"><span class="brand-mark"><svg aria-hidden="true"><use href="#gift-icon"/></svg></span><span>ТАЙНЫЙ<span>САНТА.</span></span></a>
+      <div class="header-status"><i class="status-dot" aria-hidden="true"></i><span>ПЕРСОНАЛЬНАЯ ДОСТАВКА</span></div>
+    </header>
+    <main class="main wrap">
+      <section class="copy" aria-labelledby="headline">
+        <p class="eyebrow" id="eyebrow">ПОДАРОК ДЛЯ ТЕБЯ</p>
+        <h1 id="headline">Тебе пришёл<br><span>подарок.</span></h1>
+        <p class="description" id="description">Тайный Санта оставил тебе кое-что особенное. Нажми, чтобы раскрыть сюрприз.</p>
+        <button class="primary" id="open-gift" type="button"><svg aria-hidden="true"><use href="#gift-icon"/></svg><span id="open-label">Открыть подарок</span><svg class="arrow" aria-hidden="true"><use href="#arrow-icon"/></svg></button>
+        <div class="hint" id="hint"><svg aria-hidden="true"><use href="#lock-icon"/></svg><span>Без имени. Но с большим удовольствием.</span></div>
+      </section>
+      <section class="card-area" aria-label="Твой подарок">
+        <div class="gift-card" id="gift-card">
+          <div class="card-top"><span><svg aria-hidden="true"><use href="#spark-icon"/></svg> ПАКЕТ / 01</span><span id="card-status">СЕКРЕТНО</span></div>
+          <div id="sealed">
+            <svg class="gift-art" viewBox="0 0 240 220" fill="none" aria-hidden="true">
+              <defs><linearGradient id="box-left" x1="43" y1="95" x2="120" y2="199" gradientUnits="userSpaceOnUse"><stop stop-color="#3a286e"/><stop offset="1" stop-color="#142747"/></linearGradient><linearGradient id="box-right" x1="197" y1="94" x2="120" y2="199" gradientUnits="userSpaceOnUse"><stop stop-color="#244e76"/><stop offset="1" stop-color="#111b3d"/></linearGradient><linearGradient id="box-top" x1="65" y1="75" x2="178" y2="119" gradientUnits="userSpaceOnUse"><stop stop-color="#b092ff"/><stop offset=".56" stop-color="#6c7dff"/><stop offset="1" stop-color="#6af3ff"/></linearGradient><linearGradient id="ribbon" x1="83" y1="73" x2="159" y2="164" gradientUnits="userSpaceOnUse"><stop stop-color="#a9fbff"/><stop offset="1" stop-color="#5fbdff"/></linearGradient><radialGradient id="ground"><stop stop-color="#6a72ff" stop-opacity=".55"/><stop offset="1" stop-color="#6a72ff" stop-opacity="0"/></radialGradient></defs>
+              <ellipse cx="120" cy="202" rx="106" ry="16" fill="url(#ground)"/>
+              <path d="M43 93 120 132v67L43 159V93Z" fill="url(#box-left)" stroke="#786fff" stroke-width="1.4" stroke-linejoin="round"/><path d="m120 132 77-39v66l-77 40v-67Z" fill="url(#box-right)" stroke="#71dfff" stroke-width="1.4" stroke-linejoin="round"/><path d="m43 93 77-40 77 40-77 39-77-39Z" fill="url(#box-top)" stroke="#b8a3ff" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="m77 75 77 39v18l-15 8v-18L62 83l15-8Z" fill="url(#ribbon)"/><path d="m120 132 15-8 77-40v18l-77 40-15 8v-18Z" fill="#78e6ff" fill-opacity=".6"/><path d="m79 111 15 8v65l-15-8v-65Z" fill="#83edff" fill-opacity=".75"/><path d="m150 147 14-7v47l-14 8v-48Z" fill="#81dfff" fill-opacity=".7"/>
+              <path d="M121 78c-13-16-40-33-46-22-7 13 15 29 46 22Zm0 0c13-16 40-33 46-22 7 13-15 29-46 22Z" fill="#223260" stroke="#9bfcff" stroke-width="3" stroke-linejoin="round"/><path d="M120 78c-13-7-26-8-34-8 9 9 23 12 34 8Zm1 0c13-7 26-8 34-8-9 9-23 12-34 8Z" fill="#71f0ff" fill-opacity=".7"/><path d="M120 78v15" stroke="#a6fbff" stroke-width="3" stroke-linecap="round"/>
+              <path class="spark" d="M25 60v12m-6-6h12M205 43v14m-7-7h14" stroke="#83f5ff" stroke-width="1.8" stroke-linecap="round"/><path class="spark" d="M211 131v8m-4-4h8M52 30v8m-4-4h8" stroke="#b997ff" stroke-width="1.5" stroke-linecap="round"/><circle class="spark" cx="185" cy="28" r="2" fill="#80f4ff"/><circle class="spark" cx="31" cy="133" r="2" fill="#c5a8ff"/>
+            </svg>
+            <div class="card-caption"><h2>СЕКРЕТНЫЙ ПОДАРОК</h2><p>Нажми кнопку, чтобы распаковать.</p></div>
+          </div>
+          <div id="revealed" hidden>
+            <img class="revealed-art" src="__COVER__" alt="Обложка COLD VR" width="460" height="215">
+            <div class="revealed-caption"><h2>COLD VR</h2><p><span>STEAM</span> · PC VR · Время — твоё оружие.</p></div>
+            <div class="key-box">
+              <span class="key-label" id="key-label">КЛЮЧ АКТИВАЦИИ</span>
+              <code class="key-value" id="key-value" hidden></code>
+              <p class="key-note" id="key-note">Ключ ещё не добавлен. Это демонстрация подарка.</p>
+              <button class="key-copy" id="copy-key" type="button" hidden>Скопировать ключ</button>
+              <a class="steam-link" id="activate-link" href="https://store.steampowered.com/account/registerkey" target="_blank" rel="noopener noreferrer" hidden>Активировать в Steam <svg aria-hidden="true"><use href="#arrow-icon"/></svg></a>
+            </div>
+            <button class="replay" id="replay" type="button">Открыть заново</button>
+          </div>
+          <div id="steam-revealed" hidden>
+            <div class="steam-emblem"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="25" fill="none" stroke="currentColor" stroke-width="3"/><path d="m11 39 13 6 13-17" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="42" cy="23" r="9" fill="#101a34" stroke="currentColor" stroke-width="3"/><circle cx="42" cy="23" r="4" fill="currentColor"/><circle cx="23" cy="45" r="6" fill="#101a34" stroke="currentColor" stroke-width="3"/></svg></div>
+            <h2 class="steam-caption">ТАЙНЫЙ САНТА</h2>
+            <p class="steam-description">Добавь аккаунт в друзья — и Санта сможет отправить тебе подарок в Steam.</p>
+            <a class="primary steam-action" id="steam-profile" target="_blank" rel="noopener noreferrer" hidden>Добавить Санту в Steam <svg aria-hidden="true"><use href="#arrow-icon"/></svg></a>
+            <p class="steam-note" id="steam-note">Ссылка на Санту пока не добавлена. Это демонстрация.</p>
+            <button class="replay steam-replay" id="steam-replay" type="button">Открыть заново</button>
+          </div>
+          <div class="card-bottom"><b>STEAM</b><i>/</i><span>PC VR</span><i>/</i><span>01 ПОДАРОК</span></div>
+        </div>
+      </section>
+    </main>
+    <footer class="footer wrap"><span><svg aria-hidden="true"><use href="#spark-icon"/></svg> Сделано с секретом. И немного магии.</span><button id="setup-trigger" type="button">Настроить подарок</button></footer>
+  </div>
+  <div class="confetti" id="confetti" aria-hidden="true"></div>
+  <div class="modal" id="setup-modal" hidden>
+    <section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="setup-title" aria-describedby="setup-description">
+      <button class="close" id="close-setup" type="button" aria-label="Закрыть настройки">×</button>
+      <p class="eyebrow">ТОЛЬКО ДЛЯ ОТПРАВИТЕЛЯ</p>
+      <h2 id="setup-title">Настрой подарок</h2>
+      <p id="setup-description">Выбери, как друг получит подарок. Для аккаунта Санты нужна только ссылка на профиль или приглашение в друзья.</p>
+      <form id="setup-form">
+        <label class="field-label" for="delivery-mode">Как передать подарок</label>
+        <select class="field" id="delivery-mode"><option value="steam">Аккаунт Тайного Санты в Steam</option><option value="key">Steam-ключ</option></select>
+        <div id="steam-fields"><label class="field-label" for="steam-url">Ссылка на профиль или приглашение в друзья</label><input class="field" id="steam-url" name="steam-url" type="url" placeholder="https://steamcommunity.com/id/…" autocomplete="off" spellcheck="false"></div>
+        <div id="key-fields" hidden><label class="field-label" for="key-input">Ключ активации</label><input class="field" id="key-input" name="key" type="text" placeholder="XXXXX-XXXXX-XXXXX" autocomplete="off" spellcheck="false" maxlength="64"></div>
+        <div id="base-area" hidden><label class="field-label" for="base-url">Адрес опубликованного сайта</label><input class="field" id="base-url" type="url" placeholder="https://example.com/index.html" autocomplete="off"></div>
+        <button class="primary" type="submit">Создать ссылку <svg aria-hidden="true"><use href="#arrow-icon"/></svg></button>
+      </form>
+      <div id="link-area" hidden>
+        <label class="field-label" for="gift-link">Ссылка для друга</label>
+        <input class="field" id="gift-link" type="text" readonly>
+        <div class="setup-actions"><button class="secondary" id="copy-link" type="button">Скопировать ссылку</button><button class="primary" id="preview-link" type="button">Посмотреть подарок</button></div>
+        <button class="secondary" id="download-gift" type="button">Скачать HTML для друга</button>
+      </div>
+      <div class="message" id="setup-message" role="status" aria-live="polite"></div>
+      <p class="small" id="setup-warning">Ссылка ведёт к аккаунту Санты. Если хочешь сохранить тайну, отправь страницу через организатора. Чтобы отправить ссылку, размести HTML онлайн; файл можно отправить отдельно.</p>
+    </section>
+  </div>
+  <div class="sr-only" id="announcement" role="status" aria-live="polite"></div>
+  <script id="gift-data" type="application/json">{}</script>
+  <script>
+    (() => {
+      'use strict';
+      const $ = (id) => document.getElementById(id);
+      const scene = $('scene'), modal = $('setup-modal'), button = $('open-gift');
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const pristine = '<!doctype html>\n' + document.documentElement.outerHTML;
+      let opening = false, opened = false, generatedLink = '', lastFocus = null;
+      let gift = { mode:'steam', key:'', url:'', invalid:false };
+
+      function normalize(value) { return String(value || '').trim().toUpperCase().replace(/\s+/g, ''); }
+      function valid(value) { const clean = value.replace(/[\s-]/g, ''); return /^[A-Z0-9 -]+$/.test(value) && clean.length >= 8 && clean.length <= 64; }
+      function steamURL(value) {
+        try { const url = new URL(String(value || '').trim()); if (url.protocol !== 'https:' || url.username || url.password || url.port) return ''; const host = url.hostname.toLowerCase(); if (host === 'www.steamcommunity.com') url.hostname = 'steamcommunity.com'; if (url.hostname === 'steamcommunity.com' && /^\/(id|profiles)\/[^/]+\/?$/.test(url.pathname)) return url.href; if (url.hostname === 's.team' && /^\/p\/[^/]+(?:\/[^/]+)?\/?$/.test(url.pathname)) return url.href; } catch (_) {}
+        return '';
+      }
+      function parseGift(data) {
+        if (data.v === 1 && valid(normalize(data.key))) return {mode:'key',key:normalize(data.key),url:'',invalid:false};
+        if (data.v === 2 && data.mode === 'steam') { const url = steamURL(data.url); if (url) return {mode:'steam',key:'',url,invalid:false}; }
+        throw new Error('invalid');
+      }
+      function encode(data) { const bytes = new TextEncoder().encode(JSON.stringify(data)); let binary = ''; for (const byte of bytes) binary += String.fromCharCode(byte); return btoa(binary).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); }
+      function decode(value) { let base = value.replace(/-/g,'+').replace(/_/g,'/'); while (base.length % 4) base += '='; const binary = atob(base); const bytes = Uint8Array.from(binary, c => c.charCodeAt(0)); return JSON.parse(new TextDecoder().decode(bytes)); }
+      function readGift() {
+        const hash = window.location.hash;
+        if (!hash.startsWith('#gift=')) {
+          try { return parseGift(JSON.parse($('gift-data').textContent)); } catch (_) {}
+          return {mode:'steam',key:'',url:'',invalid:false};
+        }
+        try { return parseGift(decode(hash.slice(6))); }
+        catch (_) { return {mode:'steam',key:'',url:'',invalid:true}; }
+      }
+      function setGiftUI() {
+        $('setup-trigger').hidden = Boolean(gift.key || gift.url);
+        $('key-value').hidden = !gift.key; $('copy-key').hidden = !gift.key; $('activate-link').hidden = !gift.key; $('key-note').hidden = Boolean(gift.key);
+        $('key-note').textContent = gift.invalid ? 'Не удалось прочитать подарок из ссылки. Попроси отправителя прислать новую.' : 'Ключ ещё не добавлен. Это демонстрация подарка.';
+        if (gift.key) $('key-value').textContent = gift.key;
+        $('steam-profile').hidden = !gift.url; if (gift.url) $('steam-profile').href = gift.url;
+        $('steam-note').textContent = gift.invalid ? 'Не удалось прочитать ссылку. Попроси отправителя прислать новую.' : gift.url ? 'После добавления Санта сможет отправить тебе подарок.' : 'Ссылка на Санту пока не добавлена. Это демонстрация.';
+        $('delivery-mode').value = gift.mode === 'key' ? 'key' : 'steam'; updateMode();
+      }
+      function confetti() {
+        if (reduceMotion.matches) return;
+        const host = $('confetti'); host.replaceChildren();
+        const colors = ['#70f5ff','#a779ff','#f4f7ff','#628aff','#dd91ff'];
+        for (let i=0;i<58;i++) {
+          const piece = document.createElement('i');
+          piece.style.setProperty('--x', (Math.random()*100)+'%'); piece.style.setProperty('--w', (3+Math.random()*5)+'px'); piece.style.setProperty('--h', (4+Math.random()*10)+'px'); piece.style.setProperty('--c', colors[i%colors.length]); piece.style.setProperty('--t', (1.15+Math.random()*1.2)+'s'); piece.style.setProperty('--d', (Math.random()*.28)+'s'); piece.style.setProperty('--dx', ((Math.random()-.5)*240)+'px'); piece.style.setProperty('--r', (Math.random()*360)+'deg'); host.append(piece);
+        }
+        window.setTimeout(() => host.replaceChildren(), 2800);
+      }
+      function reveal() {
+        if (opening || opened) return;
+        opening = true; button.disabled = true; $('open-label').textContent = 'Распаковываем…'; scene.classList.add('is-opening');
+        window.setTimeout(() => {
+          $('sealed').hidden = true; $('revealed').hidden = gift.mode !== 'key'; $('steam-revealed').hidden = gift.mode !== 'steam'; scene.classList.remove('is-opening'); scene.classList.add('is-revealed');
+          $('eyebrow').textContent = 'СЮРПРИЗ РАСКРЫТ';
+          if (gift.mode === 'steam') { $('headline').innerHTML = 'Твой Санта<br><span>ждёт в Steam.</span>'; $('description').textContent = 'Добавь аккаунт в друзья — и Тайный Санта сможет отправить тебе подарок.'; $('card-status').textContent = 'САНТА ЖДЁТ'; $('open-label').textContent = gift.url ? 'Добавить Санту в Steam' : 'Открыть заново'; $('hint').querySelector('span').textContent = gift.url ? 'Подарок отправит Санта после добавления в друзья.' : 'Демонстрация: добавь ссылку на Санту в настройках.'; $('announcement').textContent = 'Добавь Тайного Санту в Steam, чтобы получить подарок.'; }
+          else { $('headline').innerHTML = 'Твой подарок<br><span>COLD VR.</span>'; $('description').textContent = 'Время — твоё оружие. Двигайся, чтобы замедлить его. Теперь этот мир твой.'; $('card-status').textContent = 'ДОСТАВЛЕНО'; $('open-label').textContent = gift.key ? 'Скопировать ключ' : 'Открыть заново'; $('hint').querySelector('span').textContent = gift.key ? 'Ключ уже доступен — скопируй его справа или ниже.' : 'Демонстрация: ключ можно добавить в настройках.'; $('announcement').textContent = 'Подарок открыт: COLD VR.'; }
+          button.disabled = false; opening = false; opened = true; confetti();
+        }, reduceMotion.matches ? 0 : 650);
+      }
+      function reset() {
+        if (opening) return;
+        opened = false; scene.classList.remove('is-revealed'); $('sealed').hidden = false; $('revealed').hidden = true; $('steam-revealed').hidden = true; $('eyebrow').textContent = 'ПОДАРОК ДЛЯ ТЕБЯ'; $('headline').innerHTML = 'Тебе пришёл<br><span>подарок.</span>'; $('description').textContent = 'Тайный Санта оставил тебе кое-что особенное. Нажми, чтобы раскрыть сюрприз.'; $('card-status').textContent = 'СЕКРЕТНО'; $('open-label').textContent = 'Открыть подарок'; $('hint').querySelector('span').textContent = 'Без имени. Но с большим удовольствием.'; button.focus();
+      }
+      async function copy(text, fallback) {
+        if (navigator.clipboard && window.isSecureContext) { try { await navigator.clipboard.writeText(text); return true; } catch (_) {} }
+        if (fallback) { fallback.focus(); fallback.select(); fallback.setSelectionRange(0, fallback.value.length); }
+        try { return document.execCommand('copy'); } catch (_) { return false; }
+      }
+      function setupMessage(text, error=false) { $('setup-message').textContent = text; $('setup-message').classList.toggle('error',error); }
+      function updateMode() { const steam = $('delivery-mode').value === 'steam'; $('steam-fields').hidden = !steam; $('key-fields').hidden = steam; $('setup-warning').textContent = steam ? 'Ссылка ведёт к аккаунту Санты. Если хочешь сохранить тайну, отправь страницу через организатора. Чтобы отправить ссылку, размести HTML онлайн; файл можно отправить отдельно.' : 'Ссылка и скачанный файл содержат ключ — отправляй их только другу. Чтобы отправить ссылку, размести HTML онлайн; файл можно отправить отдельно.'; }
+      function openSetup() { lastFocus = document.activeElement; modal.hidden = false; document.body.style.overflow = 'hidden'; ($('delivery-mode').value === 'steam' ? $('steam-url') : $('key-input')).focus(); }
+      function closeSetup() { modal.hidden = true; document.body.style.overflow = ''; if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus(); }
+      function configuration() {
+        if ($('delivery-mode').value === 'steam') { const url = steamURL($('steam-url').value); if (!url) { setupMessage('Вставь ссылку на профиль Steam (steamcommunity.com/id/… или /profiles/…) либо приглашение s.team/p/….',true); $('steam-url').focus(); return null; } return {v:2,mode:'steam',url}; }
+        const key = normalize($('key-input').value); if (!valid(key)) { setupMessage('Проверь ключ: нужны буквы и цифры, не меньше 8 символов. Дефисы можно оставить.',true); $('key-input').focus(); return null; } return {v:1,key};
+      }
+      function createLink(event) {
+        event.preventDefault(); const data = configuration(); if (!data) return;
+        let url;
+        try { url = new URL(location.protocol === 'file:' && $('base-url').value.trim() ? $('base-url').value.trim() : window.location.href); if (!['http:','https:','file:'].includes(url.protocol)) throw new Error('protocol'); }
+        catch (_) { setupMessage('Укажи полный адрес сайта, начинающийся с https://.', true); $('base-url').focus(); return; }
+        url.search = ''; url.hash = 'gift='+encode(data); generatedLink = url.href; $('gift-link').value = generatedLink; $('link-area').hidden = false; setupMessage(url.protocol === 'file:' ? 'Ссылка локальная: размести HTML онлайн, чтобы отправить её другу, или скачай файл.' : 'Готово! Скопируй ссылку и отправь только другу.');
+      }
+      button.addEventListener('click', () => { if (opened) { if (gift.mode === 'steam' && gift.url) $('steam-profile').click(); else if (gift.key) $('copy-key').click(); else reset(); } else reveal(); });
+      $('replay').addEventListener('click', reset); $('steam-replay').addEventListener('click', reset);
+      $('brand').addEventListener('click', event => { event.preventDefault(); reset(); });
+      $('setup-trigger').addEventListener('click', openSetup); $('close-setup').addEventListener('click', closeSetup);
+      modal.addEventListener('click', event => { if (event.target === modal) closeSetup(); });
+      document.addEventListener('keydown', event => {
+        if (modal.hidden) return;
+        if (event.key === 'Escape') { closeSetup(); return; }
+        if (event.key === 'Tab') {
+          const focusable = [...modal.querySelectorAll('button:not([disabled]),input:not([disabled]),select:not([disabled])')].filter(el => el.offsetParent !== null);
+          const first = focusable[0], last = focusable[focusable.length-1];
+          if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+          else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+        }
+      });
+      $('setup-form').addEventListener('submit', createLink);
+      $('delivery-mode').addEventListener('change', () => { updateMode(); $('link-area').hidden = true; setupMessage(''); });
+      $('copy-link').addEventListener('click', async () => { const ok = await copy(generatedLink, $('gift-link')); setupMessage(ok ? 'Ссылка скопирована. Отправь её только другу.' : 'Выдели ссылку и скопируй её вручную.', !ok); });
+      $('preview-link').addEventListener('click', () => { if (generatedLink) { closeSetup(); window.location.assign(generatedLink); } });
+      $('download-gift').addEventListener('click', () => {
+        const data = configuration(); if (!data) return;
+        const documentCopy = new DOMParser().parseFromString(pristine, 'text/html'); documentCopy.getElementById('gift-data').textContent = JSON.stringify(data);
+        const blob = new Blob(['<!doctype html>\n'+documentCopy.documentElement.outerHTML], {type:'text/html;charset=utf-8'}); const url = URL.createObjectURL(blob); const anchor = document.createElement('a'); anchor.href = url; anchor.download = 'secret-santa.html'; document.body.append(anchor); anchor.click(); anchor.remove(); window.setTimeout(() => URL.revokeObjectURL(url), 1000); setupMessage(data.mode === 'steam' ? 'Файл готов. Он откроет аккаунт Санты после нажатия.' : 'Файл готов. Отправляй его только другу — внутри находится ключ.');
+      });
+      $('copy-key').addEventListener('click', async () => { const field = document.createElement('textarea'); field.value = gift.key; field.style.position='fixed'; field.style.opacity='0'; document.body.append(field); const ok = await copy(gift.key, field); field.remove(); $('copy-key').textContent = ok ? 'Ключ скопирован!' : 'Не удалось скопировать — выдели ключ вручную'; if (ok) window.setTimeout(() => { $('copy-key').textContent = 'Скопировать ключ'; }, 2200); });
+      window.addEventListener('hashchange', () => { gift = readGift(); setGiftUI(); if (!modal.hidden) closeSetup(); reset(); });
+      gift = readGift(); setGiftUI(); $('base-area').hidden = location.protocol !== 'file:';
+      if (new URLSearchParams(window.location.search).has('setup')) openSetup();
+    })();
+  </script>
+</body>
+</html>
