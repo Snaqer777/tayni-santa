@@ -16,7 +16,7 @@ def data_uri(path, size, quality):
     return 'data:image/jpeg;base64,' + base64.b64encode(buffer.getvalue()).decode('ascii')
 
 html = (ROOT / 'src/template.html').read_text(encoding='utf-8')
-html = html.replace('__HERO__', data_uri(ROOT / 'assets/cold-hero.jpg', (1400, 452), 73))
-html = html.replace('__COVER__', data_uri(ROOT / 'assets/cold-header.jpg', (460, 215), 82))
+html = html.replace('__HERO__', data_uri(ROOT / 'assets/hero.jpg', (1920, 1080), 73))
+html = html.replace('__COVER__', data_uri(ROOT / 'assets/cover.jpg', (460, 215), 82))
 (ROOT / 'index.html').write_text(html, encoding='utf-8')
 print(f'Built index.html ({(ROOT / "index.html").stat().st_size:,} bytes)')
